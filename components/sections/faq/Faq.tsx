@@ -66,7 +66,14 @@ export function Faq() {
     measure();
     if (document.fonts?.ready) document.fonts.ready.then(measure);
     let t: ReturnType<typeof setTimeout>;
+    // Na mobile chowanie/pokazywanie paska adresu przy scrollu zmienia tylko
+    // wysokość okna i wywołuje "resize" — pomijamy to, bo remeasure przełączałby
+    // klasy .open i rozwinięte odpowiedzi by „skakały". Mierzymy ponownie tylko
+    // przy realnej zmianie szerokości (obrót ekranu, zmiana rozmiaru okna).
+    let lastW = window.innerWidth;
     const onResize = () => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
       clearTimeout(t);
       t = setTimeout(measure, 160);
     };
