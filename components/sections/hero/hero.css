@@ -90,6 +90,16 @@
 @keyframes clipUp { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(14px); }
   to { opacity: 1; clip-path: inset(0 0 -12% 0); transform: none; } }
 
+/* ---------- duże ekrany: FullHD mniejszy hero, 2K większy ---------- */
+@media (min-width: 1920px) {
+  .hero-h1 { font-size: 92px; }
+  .hero-lead { font-size: 17.5px; }
+}
+@media (min-width: 2560px) {
+  .hero-h1 { font-size: 116px; }
+  .hero-lead { font-size: 21px; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 760px) {
   /* telefon: cały blok (badge + tekst + przyciski) wyśrodkowany w pionie hero */
