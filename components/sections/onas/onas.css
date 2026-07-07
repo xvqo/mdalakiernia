@@ -140,6 +140,12 @@
   .o-deck { position: static; display: flex; flex-direction: column; gap: 16px; }
   .o-dcard { position: static; transform: none !important; opacity: 1 !important; width: 100%; height: auto; }
 }
+/* telefon: dłuższy kicker hero („O firmie · Lakiernia proszkowa · Wohyń") nie zawija się
+   do 2 linii (przez co kreska odklejała się od tekstu) — mniejszy tekst mieści się w 1 linii */
+@media (max-width: 620px) {
+  .o-ukick { font-size: 10px; letter-spacing: .08em; gap: 10px; white-space: nowrap; }
+  .o-ukick::before { width: 22px; }
+}
 /* telefony: karty procesu na 1 kolumnę + łamanie długich słów, żeby nic nie wystawało */
 @media (max-width: 600px) {
   .o-dcard { grid-template-columns: 1fr; gap: 12px; padding: 24px 22px; border-radius: 14px; }

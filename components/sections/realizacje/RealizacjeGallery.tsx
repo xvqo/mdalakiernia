@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useShaderCanvas } from "@/lib/useShaderCanvas";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 import { Lightbox } from "@/components/ui/Lightbox";
-import { ITEMS, FILTERS, CATS, type Cat } from "./data";
+import { ITEMS, FILTERS, CATS, DIMS, type Cat } from "./data";
 import "./gallery.css";
 
 type Lenis = {
@@ -104,7 +104,8 @@ export function RealizacjeGallery() {
             <button key={`${it.src}-${i}`} type="button" className="rz-cell" data-reveal=""
               aria-label={`Powiększ: ${it.title}`} onClick={() => setLbIndex(i)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="rz-img" src={it.src} alt={it.title} loading="lazy" />
+              <img className="rz-img" src={it.src} alt={it.title} loading="lazy"
+                width={DIMS[it.src]?.[0]} height={DIMS[it.src]?.[1]} />
               <span className="rz-cap"><span className="t">{it.title}</span><span className="c">{CATS[it.cat]}</span></span>
             </button>
           ))}

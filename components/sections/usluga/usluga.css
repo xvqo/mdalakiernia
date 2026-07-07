@@ -160,16 +160,21 @@
 /* ---------- responsive ---------- */
 @media (max-width: 720px) {
   .usl-line { max-width: none; --gap: 22px; }
-  .usl-line::before, .usl-rail-fill, .usl-rail-spark, .usl-dot { left: 30px; }
+  .usl-line::before, .usl-rail-fill, .usl-rail-spark, .usl-dot { left: 22px; }
   .usl-line-steps { gap: clamp(28px, 5vh, 46px); }
-  .usl-lstep { grid-template-columns: 1fr; }
+  /* oś jest w padding-left kroku, karta wypełnia resztę kolumny — nic nie wychodzi poza ekran */
+  .usl-lstep { grid-template-columns: 1fr; padding-left: 58px; }
   .usl-lstep:nth-child(odd) .usl-branch, .usl-lstep:nth-child(even) .usl-branch {
-    left: 30px; right: auto; width: 26px; transform-origin: left; background: linear-gradient(90deg, var(--red), transparent); }
+    left: 22px; right: auto; width: 30px; transform-origin: left; background: linear-gradient(90deg, var(--red), transparent); }
   .usl-lstep:nth-child(odd) .usl-lcard, .usl-lstep:nth-child(even) .usl-lcard {
-    grid-column: 1; justify-self: start; max-width: none; margin: 0 0 0 64px; text-align: left; }
+    grid-column: 1; justify-self: stretch; width: 100%; max-width: none; margin: 0; text-align: left; }
 }
 @media (max-width: 720px) {
   .ug-row { grid-template-columns: 1fr; gap: 10px; }
+  /* hero mobile: bez wskaźnika „Przewiń", paski faktów wyśrodkowane (Kontakt jako 3. box też) */
+  .usl-cue { display: none; }
+  .usl-hero-meta { justify-content: center; }
+  .usl-hero-meta div { align-items: center; text-align: center; }
 }
 @media (max-width: 560px) {
   .usl-btn { flex: 1 1 auto; justify-content: center; }

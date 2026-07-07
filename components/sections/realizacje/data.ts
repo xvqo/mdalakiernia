@@ -47,6 +47,37 @@ export const ITEMS: Item[] = [
   { cat: "zaciski", title: "Zaciski · niebieski połysk", src: "/img/realizacje/zaciski/niebieski-polysk.jpg" },
 ];
 
+/** Intrinsic wymiary zdjęć (px). Dają <img> width/height, więc przeglądarka
+ *  rezerwuje proporcje PRZED załadowaniem — w masonry nic nie skacze przy filtrowaniu. */
+export const DIMS: Record<string, [number, number]> = {
+  "/img/realizacje/felgi/bmw-czern-cnc.jpg": [1920, 2560],
+  "/img/realizacje/zaciski/nissan-czern.jpg": [2560, 1920],
+  "/img/realizacje/piaskowanie/felga-ford.jpg": [2001, 1602],
+  "/img/realizacje/malowanie/silnik-bmw.jpg": [2560, 1920],
+  "/img/realizacje/klasyki/drzwi-sosnowe.jpg": [1920, 1920],
+  "/img/realizacje/felgi/maserati-grafit.jpg": [1920, 2560],
+  "/img/realizacje/zaciski/porsche-zolty.jpg": [1920, 2560],
+  "/img/realizacje/meble/stolik-loft-1.jpg": [526, 701],
+  "/img/realizacje/felgi/moto-fluo.jpg": [1920, 2560],
+  "/img/realizacje/piaskowanie/piasta.jpg": [1920, 1081],
+  "/img/realizacje/zaciski/bmw-niebieski.jpg": [2560, 1995],
+  "/img/realizacje/konstrukcje/balustrada.jpg": [2560, 1920],
+  "/img/realizacje/felgi/bmw-m-grafit.jpg": [1920, 2560],
+  "/img/realizacje/malowanie/rama-moto-zielen.jpg": [2560, 1920],
+  "/img/realizacje/zaciski/nissan-czerwien.jpg": [2560, 1920],
+  "/img/realizacje/klasyki/ats-srebrny.jpg": [1920, 2560],
+  "/img/realizacje/piaskowanie/deski.jpg": [2000, 1994],
+  "/img/realizacje/felgi/kuta-czern.jpg": [1943, 2560],
+  "/img/realizacje/zaciski/fluo.jpg": [1440, 1136],
+  "/img/realizacje/meble/zydle-loft.jpg": [569, 760],
+  "/img/realizacje/felgi/kuta-grafit.jpg": [1920, 2560],
+  "/img/realizacje/zaciski/celica.jpg": [2560, 1918],
+  "/img/realizacje/klasyki/rh-zloto.jpg": [1920, 2560],
+  "/img/realizacje/piaskowanie/najazd.jpg": [1920, 1440],
+  "/img/realizacje/meble/stolik-loft-2.jpg": [725, 542],
+  "/img/realizacje/zaciski/niebieski-polysk.jpg": [2560, 1920],
+};
+
 /** Filtry kategorii dla pełnej galerii (kolejność jak w oryginale). */
 export const FILTERS: { cat: "all" | Cat; label: string }[] = [
   { cat: "all", label: "Wszystkie" },

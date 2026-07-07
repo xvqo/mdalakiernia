@@ -17,7 +17,7 @@
   align-self: center; box-shadow: 0 0 12px var(--red); }
 .subbar .nav { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 40px); }
 .subbar .nav a { position: relative; color: var(--dim); text-decoration: none; font-size: 14.5px; font-weight: 600;
-  letter-spacing: .01em; padding-bottom: 8px; transition: color .25s ease; }
+  letter-spacing: .01em; padding: 8px 0; transition: color .25s ease; }
 .subbar .nav a:hover, .subbar .nav a[aria-current="page"] { color: #fff; }
 .subbar .nav a .ln { position: absolute; left: 50%; bottom: 1px; width: 56%; height: 1px; background: var(--red);
   transform: translateX(-50%) scaleX(0); transform-origin: center; opacity: .75;

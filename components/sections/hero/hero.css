@@ -34,7 +34,7 @@
 
 /* ---------- treść ---------- */
 .hero-inner { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column;
-  justify-content: flex-end; align-items: flex-start;
+  justify-content: flex-end; align-items: center; text-align: center;
   padding: clamp(104px, 14vh, 156px) var(--gutter) clamp(76px, 9.5vh, 104px); }
 
 .hero-badge { display: inline-flex; align-items: center; gap: 11px; margin-bottom: clamp(20px, 3vh, 32px);
@@ -44,20 +44,20 @@
   animation: rise .8s cubic-bezier(.16, 1, .3, 1) .1s both; }
 .hero-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); flex: 0 0 auto; }
 
-.hero-h1 { margin: 0; max-width: min(18ch, 92vw); font-family: var(--disp); font-weight: 800; color: #fff;
+.hero-h1 { margin: 0 auto; max-width: min(18ch, 92vw); font-family: var(--disp); font-weight: 800; color: #fff;
   font-size: clamp(50px, 7vw, 104px); line-height: .94; letter-spacing: -.022em; text-wrap: balance;
   text-shadow: 0 2px 34px rgba(0, 0, 0, .55); animation: clipUp 1s cubic-bezier(.16, 1, .3, 1) .24s both; }
 .hero-h1 em { font-style: normal; color: var(--red); text-shadow: 0 0 34px rgba(255, 0, 0, .35); }
 
-/* opis rozciągnięty do prawej, przyciski w tym samym rzędzie po prawej */
-.hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(28px, 4vw, 80px);
-  width: 100%; max-width: 100%; margin-top: clamp(10px, 2vh, 22px); }
-.hero-lead { flex: 0 1 auto; margin: 0; max-width: min(56ch, 100%); font-size: clamp(16px, 1.15vw, 19px);
+/* opis + przyciski wyśrodkowane w kolumnie pod nagłówkiem */
+.hero-row { display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: clamp(20px, 3vh, 30px); width: 100%; max-width: 100%; margin-top: clamp(18px, 3vh, 30px); }
+.hero-lead { flex: 0 1 auto; margin: 0 auto; max-width: min(60ch, 100%); font-size: clamp(16px, 1.15vw, 19px);
   line-height: 1.58; color: var(--dim); text-shadow: 0 1px 18px rgba(0, 0, 0, .5);
   animation: rise .9s cubic-bezier(.16, 1, .3, 1) .5s both; }
 
 /* ---------- CTA (primary magnetyczne) ---------- */
-.hero-cta { display: flex; flex-wrap: wrap; gap: 13px; flex: 0 0 auto;
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 13px; flex: 0 0 auto;
   animation: rise .9s cubic-bezier(.16, 1, .3, 1) .62s both; }
 .btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   font-family: var(--disp); font-weight: 700; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase;

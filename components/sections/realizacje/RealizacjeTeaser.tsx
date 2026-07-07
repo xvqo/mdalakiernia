@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { useShaderCanvas } from "@/lib/useShaderCanvas";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 import { Lightbox } from "@/components/ui/Lightbox";
-import { TEASER, CATS } from "./data";
+import { TEASER, CATS, DIMS } from "./data";
 import "./teaser.css";
 
 const lbItems = TEASER.map((t) => ({ src: t.src, title: t.title, cat: CATS[t.cat] }));
@@ -31,7 +31,8 @@ export function RealizacjeTeaser() {
             style={{ "--i": i % 4 } as CSSProperties}
             aria-label={`Powiększ: ${t.title}`} onClick={() => setLbIndex(i)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="sc-img" src={t.src} alt={t.title} loading="lazy" />
+            <img className="sc-img" src={t.src} alt={t.title} loading="lazy"
+              width={DIMS[t.src]?.[0]} height={DIMS[t.src]?.[1]} />
             <span className="cap"><b />{<span>{t.title}</span>}</span>
           </button>
         ))}
