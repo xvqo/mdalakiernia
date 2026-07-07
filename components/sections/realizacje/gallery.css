@@ -23,7 +23,7 @@
   .rz-meta { font-size: 13px; }
   .rz-state { font-size: 21px; max-width: 720px; }
 }
-@media (min-width: 2560px) {
+@media (min-width: 1920px) {
   .rz-meta { font-size: 15px; }
   .rz-state { font-size: 25px; max-width: 860px; }
 }

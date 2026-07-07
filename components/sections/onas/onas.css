@@ -42,7 +42,7 @@
   .o-ukick { font-size: 13px; }
   .o-hlstate { font-size: 21px; max-width: 720px; }
 }
-@media (min-width: 2560px) {
+@media (min-width: 1920px) {
   .o-ukick { font-size: 15px; }
   .o-hlstate { font-size: 25px; max-width: 860px; }
 }
@@ -197,8 +197,8 @@
   .o-vcard p { font-size: 16px; max-width: 54ch; }
 }
 
-/* ---------- 2xl (>2560): jeszcze większy krok ---------- */
-@media (min-width: 2560px) {
+/* ---------- Full HD i większe: typografia jak na 2K ---------- */
+@media (min-width: 1920px) {
   .onas .o-lead { font-size: 18px; }
   .o-hl { font-size: 124px; }
   .o-hlstate { font-size: 22px; max-width: 760px; }
