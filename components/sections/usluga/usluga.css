@@ -178,15 +178,15 @@
 
 /* ---------- > Full HD ---------- */
 @media (min-width: 1920px) {
-  .usl-sec-head h2 { font-size: 68px; }
-  .usl-h .l2 { font-size: 104px; }
-  .usl-h .l1 { font-size: 62px; }
-  .usl-intro { font-size: 19px; max-width: 62ch; }
+  .usl-sec-head h2 { font-size: 58px; }
+  .usl-h .l2 { font-size: 96px; }
+  .usl-h .l1 { font-size: 54px; }
+  .usl-intro { font-size: 18px; max-width: 62ch; }
   .usl-line { max-width: 1240px; }
   .usl-lcard { max-width: 520px; }
-  .usl-lcard h3 { font-size: 34px; }
-  .usl-lcard p { font-size: 17px; }
-  .usl-num { font-size: 104px; }
-  .ug-row p { font-size: 17px; }
-  .ug-row h3 { font-size: 33px; }
+  .usl-lcard h3 { font-size: 30px; }
+  .usl-lcard p { font-size: 16px; }
+  .usl-num { font-size: 88px; }
+  .ug-row p { font-size: 16px; }
+  .ug-row h3 { font-size: 29px; }
 }

@@ -13,7 +13,7 @@
   font-family: var(--body); font-weight: 700; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; line-height: 1; color: var(--dim); }
 .rz-meta i { width: 30px; height: 2px; background: var(--red); border-radius: 2px; box-shadow: 0 0 12px rgba(255,0,0,.55); flex: 0 0 auto; }
 .rz-h { font-family: var(--disp); letter-spacing: -.018em; line-height: .98; margin: 0; text-wrap: balance; }
-.rz-h .l1, .rz-h .l2 { display: inline; font-weight: 800; font-size: clamp(38px, 7vw, 150px); color: #fff; }
+.rz-h .l1, .rz-h .l2 { display: inline; font-weight: 800; font-size: clamp(38px, 5.6vw, 104px); color: #fff; }
 .rz-h .l1 { margin-right: .22em; }
 .rz-h .dot { color: var(--red); }
 .rz-state { margin: clamp(20px, 3vh, 30px) auto 0; max-width: 620px; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.6; color: var(--dim); }

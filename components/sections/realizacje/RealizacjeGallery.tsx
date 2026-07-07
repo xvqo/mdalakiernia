@@ -7,7 +7,10 @@ import { Lightbox } from "@/components/ui/Lightbox";
 import { ITEMS, FILTERS, CATS, type Cat } from "./data";
 import "./gallery.css";
 
-type Lenis = { scrollTo: (target: HTMLElement | number, opts?: { offset?: number; duration?: number }) => void };
+type Lenis = {
+  scrollTo: (target: HTMLElement | number, opts?: { offset?: number; duration?: number }) => void;
+  resize?: () => void;
+};
 
 export function RealizacjeGallery() {
   const ref = useScrollReveal<HTMLElement>();
@@ -15,22 +18,38 @@ export function RealizacjeGallery() {
   const filtersRef = useRef<HTMLDivElement>(null);
   const [activeCat, setActiveCat] = useState<"all" | Cat>("all");
   const [lbIndex, setLbIndex] = useState<number | null>(null);
+  // przewijanie robimy DOPIERO po przerysowaniu siatki (patrz useEffect niżej),
+  // inaczej Lenis liczy cel na starym układzie i ląduje w losowym miejscu.
+  const pendingScrollRef = useRef(false);
 
-  // wybór kategorii → płynne przejście na górę galerii (pasek filtrów ląduje
-  // pod topbarem). Lenis dla gładkości, fallback window.scrollTo, instant przy reduced-motion.
+  // wybór kategorii → tylko zmiana stanu; scroll odpala efekt po commit.
   const selectCat = (cat: "all" | Cat) => {
+    pendingScrollRef.current = true;
     setActiveCat(cat);
+  };
+
+  // Po zmianie kategorii siatka zmienia wysokość (masonry ↔ rows, mniej kafli).
+  // Czekamy dwie klatki, żeby DOM się ułożył, przeliczamy wymiary Lenisa i dopiero
+  // wtedy przewijamy pasek filtrów pod topbar — dzięki temu ląduje zawsze w tym samym miejscu.
+  useEffect(() => {
+    if (!pendingScrollRef.current) return;
+    pendingScrollRef.current = false;
     const el = filtersRef.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-    if (lenis && !reduce) {
-      lenis.scrollTo(el, { offset: -96, duration: 0.8 });
-    } else {
-      const y = el.getBoundingClientRect().top + window.scrollY - 96;
-      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
-    }
-  };
+    const run = () => {
+      if (lenis && !reduce) {
+        lenis.resize?.();
+        lenis.scrollTo(el, { offset: -96, duration: 0.8 });
+      } else {
+        const y = el.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+      }
+    };
+    const raf = requestAnimationFrame(() => requestAnimationFrame(run));
+    return () => cancelAnimationFrame(raf);
+  }, [activeCat]);
 
   // pre-filtr z adresu (np. /realizacje#zaciski) + reakcja na zmianę hasha
   useEffect(() => {
