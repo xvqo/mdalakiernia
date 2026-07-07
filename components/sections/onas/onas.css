@@ -1,0 +1,211 @@
+/* ------------------------------------------------------------------ *
+ * Podstrona „O nas" — wierna migracja z claude-design (o-nas.* + usluga.css base).
+ * Wszystko scoping pod .onas, by nie kolidowało z innymi sekcjami.
+ * ------------------------------------------------------------------ */
+
+.onas { display: block; background: var(--ink); color: var(--txt); }
+.o-wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+
+/* wspólny kicker sekcji (czerwona kropka z pulsem) */
+.onas .o-kick { display: inline-flex; align-items: center; gap: 12px; font-family: var(--body); font-weight: 700;
+  font-size: 12.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--dim); }
+.onas .o-kick i { position: relative; width: 8px; height: 8px; background: var(--red); border-radius: 50%; flex: none; }
+.onas .o-kick i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(255, 0, 0, .32); }
+.onas .o-lead { font-size: 15.5px; line-height: 1.65; color: var(--dim); text-wrap: pretty; }
+
+/* ---------- HERO (styl jak na /realizacje) ---------- */
+.o-uhero { position: relative; isolation: isolate; overflow: hidden; min-height: 62vh; display: flex;
+  flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: clamp(108px, 14vh, 148px) var(--gutter) clamp(38px, 5vh, 64px); }
+.o-hero-shader { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; opacity: .55; }
+.o-uhero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  /* dół rozpływa się w tło sekcji (var(--ink) = #0f0f0f) — czyste przejście hero → treść */
+  background: linear-gradient(180deg,
+    rgba(15,15,15,.4) 0%, rgba(15,15,15,0) 28%, rgba(15,15,15,.5) 74%, rgba(15,15,15,1) 100%); }
+.o-uhero-inner { position: relative; z-index: 2; width: 100%; max-width: min(2300px, 100%);
+  display: flex; flex-direction: column; align-items: center; will-change: transform, opacity; }
+.o-ukick { display: inline-flex; align-items: center; gap: 14px; margin-bottom: clamp(20px, 3vh, 36px);
+  font-family: var(--body); font-weight: 700; font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+  line-height: 1; color: var(--dim); }
+.o-ukick::before { content: ""; width: 30px; height: 2px; background: var(--red); border-radius: 2px;
+  box-shadow: 0 0 12px rgba(255,0,0,.55); flex: 0 0 auto; }
+.o-hl { margin: 0; font-family: var(--disp); font-weight: 800; letter-spacing: -.018em; line-height: .98; text-wrap: balance; }
+.o-hl .l1, .o-hl .l2 { display: inline; font-weight: 800; font-size: clamp(46px, 7vw, 150px); color: #fff; }
+.o-hl .l1 { margin-right: .22em; }
+.o-hl .l2 { margin-top: 0; text-shadow: none; }
+.o-hl .dot { color: var(--red); text-shadow: none; }
+.o-hlstate { margin: clamp(20px, 3vh, 30px) auto 0; max-width: 620px; font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.6; color: var(--dim); text-wrap: balance; }
+
+/* duże ekrany: większy sam tekst hero, bez ruszania spacingu (jak /realizacje) */
+@media (min-width: 1920px) {
+  .o-ukick { font-size: 13px; }
+  .o-hlstate { font-size: 21px; max-width: 720px; }
+}
+@media (min-width: 2560px) {
+  .o-ukick { font-size: 15px; }
+  .o-hlstate { font-size: 25px; max-width: 860px; }
+}
+@media (max-width: 880px) { .o-uhero { min-height: auto; } }
+
+/* ---------- sekcje + wielki numerał-cień ---------- */
+.o-sec { position: relative; padding-top: clamp(56px, 9vh, 120px); padding-bottom: clamp(56px, 9vh, 120px); }
+.o-sec-no { position: absolute; top: clamp(28px, 5vh, 64px); right: var(--gutter); z-index: 0; pointer-events: none; user-select: none;
+  font-family: var(--disp); font-weight: 800; font-size: clamp(120px, 18vw, 300px); line-height: .8; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.05); }
+.o-sec-head, .o-about, .o-vgrid { position: relative; z-index: 1; }
+.o-sec-head { max-width: 760px; margin-bottom: clamp(36px, 5vh, 56px); }
+.o-sec-head h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(32px, 4.6vw, 64px); line-height: .98;
+  letter-spacing: .012em; margin-top: 16px; }
+.o-sec-head h2 em, .o-about-copy h2 em { font-style: normal; color: var(--red); text-shadow: 0 0 30px rgba(255,0,0,.3); }
+.o-sec-head .o-lead { margin-top: 18px; max-width: 560px; }
+
+/* ---------- STORY (split) ---------- */
+.o-story { padding-bottom: clamp(22px, 3.5vh, 56px); }
+.o-about { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(40px, 5vw, 88px); align-items: center; }
+.o-about-copy h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(38px, 5.6vw, 78px); line-height: .95;
+  letter-spacing: .012em; margin-top: 18px; }
+.o-about-copy .o-lead { margin-top: 24px; font-size: 16.5px; line-height: 1.66; color: #e9e6e3; max-width: 54ch; }
+.o-about-copy .o-body { margin-top: 16px; font-size: 15.5px; line-height: 1.74; color: var(--dim); max-width: 54ch; text-wrap: pretty; }
+.o-about-media { position: relative; display: flex; flex-direction: column; gap: clamp(12px, 1.4vw, 18px); }
+.o-about-media img { display: block; width: 100%; object-fit: cover; border: 1px solid var(--line); border-radius: 14px; }
+.o-about-main { aspect-ratio: 4 / 3; }
+.o-about-extra { aspect-ratio: 16 / 10; }
+.o-tag { position: absolute; left: 18px; bottom: 18px; z-index: 3; font-family: var(--disp); font-weight: 700;
+  font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: #fff; padding: 9px 14px; border-radius: 3px;
+  background: rgba(15,15,15,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid var(--line); }
+
+/* ---------- PROCES — scroll-lock deck ---------- */
+.o-proc { position: relative; padding-top: clamp(18px, 3vh, 44px); padding-bottom: clamp(56px, 9vh, 120px); }
+.o-proc-rise { z-index: 2; margin-top: clamp(-120px, -10vh, -72px); background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,.10); border-top-left-radius: clamp(22px, 3vw, 40px);
+  border-top-right-radius: clamp(22px, 3vw, 40px); box-shadow: 0 -26px 60px -24px rgba(0,0,0,.85);
+  padding-top: clamp(50px, 7vh, 92px); }
+.o-proc-rise::before { content: ""; position: absolute; top: clamp(16px, 2.2vh, 24px); left: 50%; transform: translateX(-50%);
+  width: 60px; height: 3px; border-radius: 3px; background: var(--red); box-shadow: 0 0 16px rgba(255,0,0,.6); }
+.o-proc-inner { display: grid; grid-template-columns: clamp(340px, 34vw, 500px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px);
+  align-items: start; padding: 0 var(--gutter); }
+.o-proc-cap { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.o-proc-cap h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(30px, 3.4vw, 52px); line-height: .98;
+  letter-spacing: .012em; margin-top: 18px; }
+.o-proc-cap h2 em { font-style: normal; color: var(--red); text-shadow: 0 0 30px rgba(255,0,0,.3); }
+.o-proc-cap .o-lead { margin-top: 18px; max-width: 48ch; }
+.o-proc-track { position: relative; height: 280vh; }
+.o-proc-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+/* deck dosunięty do prawej krawędzi tracka → karty siedzą po prawej */
+.o-deck { position: absolute; top: 0; bottom: 0; right: 0; left: auto; width: min(780px, 100%); }
+.o-dcard { position: absolute; top: 50%; left: 50%; width: 100%; height: clamp(220px, 32vh, 310px);
+  display: grid; grid-template-columns: auto 1fr; gap: clamp(26px, 3.2vw, 50px); align-items: center;
+  padding: clamp(30px, 3.4vw, 50px) clamp(34px, 4vw, 56px); border: 1px solid var(--line); border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); box-shadow: 0 40px 90px -50px rgba(0,0,0,.9);
+  overflow: hidden; will-change: transform, opacity; transform: translate(-50%, -50%); }
+.o-dno { font-family: var(--disp); font-weight: 800; font-size: clamp(62px, 7.4vw, 116px); line-height: .8; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--red); }
+.o-dtext { position: relative; padding-left: clamp(26px, 3vw, 46px); border-left: 1px solid var(--line); }
+.o-dtext h3 { font-family: var(--disp); font-weight: 800; font-size: clamp(26px, 2.9vw, 44px); line-height: 1.02; letter-spacing: .012em; color: #fff; }
+.o-dtext p { margin-top: 16px; font-size: 15px; line-height: 1.62; color: var(--dim); max-width: 44ch; text-wrap: pretty; }
+
+/* ---------- WARTOŚCI (hairline + numer, bez kart) ---------- */
+.o-vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(48px, 6vw, 100px); }
+.o-vcard { position: relative; display: flex; flex-direction: column; padding: clamp(30px, 3.4vh, 46px) 0; border-top: 1px solid var(--line); }
+.o-vcard::before { content: ""; position: absolute; top: -1px; left: 0; width: 44px; height: 2px; background: var(--red);
+  box-shadow: 0 0 10px rgba(255, 0, 0, .5); }
+.o-vcard h3 { font-family: var(--disp); font-weight: 700; font-size: clamp(21px, 2vw, 28px); letter-spacing: -.015em; line-height: 1.06; color: #fff; }
+.o-vcard p { margin-top: 12px; font-size: 15px; line-height: 1.65; color: var(--dim); max-width: 46ch; text-wrap: pretty; }
+
+/* ---------- reveal ---------- */
+/* jeden system: własna animacja o-in. Wyłączamy globalną transition i zgrywamy
+   stan „pending" z klatką startową animacji (translateY 22px), żeby nie skakało. */
+.onas [data-reveal="pending"] { opacity: 0; transform: translateY(22px); }
+.onas [data-reveal="in"] { animation: o-in .62s var(--ease) backwards; transition: none; }
+.onas .o-vcard[data-reveal="in"] { animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes o-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .onas [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .onas [data-reveal="in"] { animation: none; }
+}
+
+/* ---------- mobile / reduced-motion: rozpinamy deck i parallax ---------- */
+@media (max-width: 860px) {
+  .o-about { grid-template-columns: 1fr; }
+  .o-about-media { order: -1; }
+  .o-about-media img { aspect-ratio: 16 / 9; min-height: 0; }
+  .o-about-extra { display: none; }
+  .o-vgrid { grid-template-columns: 1fr; }
+  .o-proc-inner { grid-template-columns: 1fr; gap: 22px; }
+  .o-proc-cap { position: static; min-height: 0; display: block; }
+  .o-proc-cap .o-lead { max-width: 60ch; }
+  .o-proc-track { height: auto !important; }
+  .o-proc-stage { position: static; height: auto; overflow: visible; }
+  .o-deck { position: static; display: flex; flex-direction: column; gap: 16px; }
+  .o-dcard { position: static; transform: none !important; opacity: 1 !important; width: 100%; height: auto; }
+}
+/* telefony: karty procesu na 1 kolumnę + łamanie długich słów, żeby nic nie wystawało */
+@media (max-width: 600px) {
+  .o-dcard { grid-template-columns: 1fr; gap: 12px; padding: 24px 22px; border-radius: 14px; }
+  .o-dno { font-size: clamp(46px, 15vw, 66px); }
+  .o-dtext { padding-left: 0; border-left: 0; }
+  .o-dtext h3 { font-size: clamp(21px, 6.2vw, 28px); }
+  .o-dtext h3, .o-dtext p,
+  .o-vcard h3, .o-vcard p,
+  .o-about-copy h2, .o-about-copy .o-lead, .o-about-copy .o-body,
+  .o-sec-head h2, .o-hlstate, .onas .o-lead { overflow-wrap: break-word; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .o-proc-track { height: auto !important; }
+  .o-proc-stage { position: static; height: auto; overflow: visible; }
+  .o-deck { position: static; display: flex; flex-direction: column; gap: 16px; }
+  .o-dcard { position: static; transform: none !important; opacity: 1 !important; width: 100%; height: auto; }
+}
+
+/* ---------- > Full HD: skalujemy całą sekcję w górę ---------- */
+@media (min-width: 1920px) {
+  .onas .o-kick { font-size: 14px; }
+  .onas .o-lead { font-size: 18px; }
+
+  .o-hl { font-size: 118px; }
+  .o-hlstate { max-width: 680px; font-size: 22px; }
+  .o-sec { padding-top: 150px; padding-bottom: 150px; }
+  .o-sec-no { font-size: 340px; }
+
+  .o-about { gap: 110px; }
+  .o-about-copy h2 { font-size: 92px; }
+  .o-about-copy .o-lead { font-size: 19.5px; max-width: 56ch; }
+  .o-about-copy .o-body { font-size: 17.5px; max-width: 56ch; }
+
+  .o-sec-head { max-width: 900px; }
+  .o-sec-head h2 { font-size: 74px; }
+  .o-sec-head .o-lead { max-width: 680px; }
+
+  .o-proc-inner { grid-template-columns: clamp(360px, 28vw, 600px) minmax(0, 1fr); gap: 88px; }
+  .o-proc-cap h2 { font-size: 62px; }
+  .o-proc-cap .o-lead { font-size: 19.5px; max-width: 52ch; }
+  .o-deck { width: min(980px, 100%); }
+  .o-dcard { height: 360px; padding: 56px 68px; gap: 60px; }
+  .o-dno { font-size: 140px; }
+  .o-dtext h3 { font-size: 50px; }
+  .o-dtext p { font-size: 17px; max-width: 54ch; }
+
+  .o-vgrid { gap: 0 120px; }
+  .o-vcard h3 { font-size: 32px; }
+  .o-vcard p { font-size: 17px; max-width: 54ch; }
+}
+
+/* ---------- 2xl (>2560): jeszcze większy krok ---------- */
+@media (min-width: 2560px) {
+  .onas .o-lead { font-size: 20px; }
+  .o-hl { font-size: 156px; }
+  .o-hlstate { font-size: 26px; max-width: 760px; }
+  .o-ukick { font-size: 14px; }
+  .o-sec { padding-top: 190px; padding-bottom: 190px; }
+  .o-about-copy h2 { font-size: 108px; }
+  .o-sec-head h2 { font-size: 88px; }
+  .o-proc-cap h2 { font-size: 74px; }
+  .o-deck { width: min(1160px, 100%); }
+  .o-dcard { height: 400px; padding: 64px 76px; }
+  .o-dno { font-size: 164px; }
+  .o-dtext h3 { font-size: 58px; }
+  .o-dtext p { font-size: 18.5px; max-width: 56ch; }
+  .o-vcard h3 { font-size: 37px; }
+  .o-vcard p { font-size: 18.5px; }
+}

@@ -1,0 +1,176 @@
+/* uslugi.css — mdalakiernia · services (grid cards, dark/editorial) */
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap');
+
+:root{
+  --red:#ff0000; --ink:#0F0F0F; --ink2:#1A1A1A;
+  --txt:#FFFFFF; --dim:#B0B0B0; --faint:#707070;
+  --line:#2A2A2A;
+  --disp:'Clash Display',system-ui,sans-serif; --body:'Satoshi',system-ui,sans-serif;
+}
+
+/* section shell — shares the hero's horizontal rhythm */
+#uslugi{ display:block; background:var(--ink); color:var(--txt); }
+.svc{ position:relative; padding:clamp(64px,11vh,140px) var(--gutter) clamp(72px,10vh,128px); }
+.svc-head{ display:block; max-width:760px; margin-bottom:clamp(40px,6vh,68px); }
+.svc-kick{ display:inline-flex; align-items:center; gap:14px; font-size:12px; font-weight:700; letter-spacing:.28em;
+  text-transform:uppercase; color:var(--dim); margin-bottom:20px; }
+.svc-kick i{ width:30px; height:2px; background:var(--red); border-radius:2px; box-shadow:0 0 12px rgba(255,0,0,.55); }
+@keyframes svcpulse{ 0%{ transform:scale(.6); opacity:.9; } 100%{ transform:scale(1.85); opacity:0; } }
+.svc-head h2{ font-family:var(--disp); font-weight:800; font-size:clamp(38px,5.6vw,82px); line-height:.95; letter-spacing:.012em; color:var(--txt); }
+.svc-head h2 em{ font-style:normal; color:var(--red); }
+.svc-head .lead{ max-width:560px; margin-top:22px; font-size:15.5px; line-height:1.65; color:var(--dim); }
+
+/* reveal-on-scroll */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; } }
+
+image-slot{ display:block; background:var(--ink2); }
+
+/* ---------- dynamic asymmetric grid (bez kart — zdjęcie prowadzi, tekst oddycha) ---------- */
+.grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(28px,3vw,48px) clamp(20px,2.4vw,36px); }
+.card{ position:relative; text-decoration:none; color:inherit; display:flex; }
+.card.wide{ grid-column:span 7; flex-direction:row; align-items:center; gap:clamp(28px,3vw,52px); }
+.card.narrow{ grid-column:span 5; flex-direction:column; }
+.card .cimg{ position:relative; border-radius:13px; overflow:hidden; background:var(--ink2); }
+.card .cimg img{ width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.8);
+  transition:transform .55s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.card:hover .cimg img{ transform:scale(1.045); filter:brightness(1.03); }
+.card.wide .cimg{ width:48%; flex:none; min-height:316px; align-self:stretch; }
+.card.narrow .cimg{ width:100%; height:clamp(200px,20vw,260px); }
+.card.full{ grid-column:span 12; flex-direction:row; align-items:center; gap:clamp(28px,3vw,56px); }
+.card.full .cimg{ width:52%; flex:none; min-height:clamp(300px,30vw,400px); align-self:stretch; }
+.card.full .cbody{ flex:1; justify-content:center; }
+.card.full h3{ font-size:clamp(30px,3.6vw,60px); }
+.card .cimg::after{ content:""; position:absolute; inset:0; border-radius:13px; pointer-events:none;
+  box-shadow:inset 0 0 0 1px var(--line); transition:box-shadow .35s ease; }
+.card:hover .cimg::after{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.26); }
+.card .cbody{ display:flex; flex-direction:column; }
+.card.wide .cbody{ flex:1; justify-content:center; padding:0; }
+.card.narrow .cbody{ flex:1; padding:22px 2px 0; }
+.card h3{ font-family:var(--disp); font-weight:700; letter-spacing:-.015em; }
+.card.wide h3{ font-size:clamp(24px,2.7vw,38px); }
+.card.narrow h3{ font-size:clamp(20px,2vw,27px); }
+.card p{ margin-top:11px; font-size:14.5px; color:var(--dim); line-height:1.55; max-width:42ch; }
+.card .more{ display:inline-flex; align-items:center; gap:9px; margin-top:auto; padding-top:0; font-family:var(--disp); font-weight:700;
+  font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:#fff; }
+.card.narrow .more{ margin-top:auto; padding-top:0; }
+.card .more .ar{ display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.28); color:var(--red); flex:none;
+  transition:border-color .3s ease, background .3s ease, transform .3s ease, box-shadow .3s ease; }
+.card .more .ar svg{ width:14px; height:14px; }
+.card:hover .more .ar{ border-color:var(--red); background:rgba(255,0,0,.12); transform:translateX(4px);
+  box-shadow:0 0 0 4px rgba(255,0,0,.07); }
+
+/* ====================================================================
+   card-text STYLE VARIANTS (toggle) — restyle h3 / p / link typography
+   ==================================================================== */
+.card .crule{ display:none; }
+.card .more{ width:fit-content; }
+.card h3{ transition:letter-spacing .4s cubic-bezier(.2,.7,.2,1); }
+
+/* 1 · Wersaliki — uppercase + tracking, heavy */
+.svc[data-cardstyle="1"] .card h3{ text-transform:uppercase; font-weight:800; letter-spacing:.012em; line-height:1.0; }
+.svc[data-cardstyle="1"] .card.wide h3{ font-size:clamp(25px,2.8vw,40px); }
+.svc[data-cardstyle="1"] .card.narrow h3{ font-size:clamp(20px,2.1vw,28px); }
+.svc[data-cardstyle="1"] .card:hover h3{ letter-spacing:.05em; }
+.svc[data-cardstyle="1"] .card p{ font-size:14.5px; color:var(--dim); line-height:1.62; letter-spacing:.01em; }
+.svc[data-cardstyle="1"] .card .more{ text-transform:uppercase; letter-spacing:.2em; font-size:11px; }
+
+/* 2 · Kontrast — big bold title vs tiny tracked uppercase description */
+.svc[data-cardstyle="2"] .card h3{ font-weight:800; letter-spacing:-.022em; line-height:.94; }
+.svc[data-cardstyle="2"] .card.wide h3{ font-size:clamp(29px,3.4vw,50px); }
+.svc[data-cardstyle="2"] .card.narrow h3{ font-size:clamp(22px,2.5vw,33px); }
+.svc[data-cardstyle="2"] .card p{ text-transform:uppercase; letter-spacing:.15em; font-size:11.5px; line-height:1.85;
+  color:var(--faint); font-weight:600; max-width:34ch; }
+.svc[data-cardstyle="2"] .card .more{ font-weight:700; letter-spacing:.05em; font-size:13px; }
+
+/* 3 · Rozstrzelone — tracked premium + red hairline */
+.svc[data-cardstyle="3"] .card .crule{ display:block; width:34px; height:2px; background:var(--red);
+  margin:15px 0 2px; box-shadow:0 0 12px rgba(255,0,0,.5); }
+.svc[data-cardstyle="3"] .card h3{ font-weight:600; letter-spacing:.035em; line-height:1.06; }
+.svc[data-cardstyle="3"] .card.wide h3{ font-size:clamp(23px,2.5vw,34px); }
+.svc[data-cardstyle="3"] .card.narrow h3{ font-size:clamp(19px,1.9vw,26px); }
+.svc[data-cardstyle="3"] .card p{ font-size:14.5px; color:var(--dim); letter-spacing:.02em; line-height:1.65; margin-top:13px; }
+.svc[data-cardstyle="3"] .card .more{ text-transform:uppercase; letter-spacing:.24em; font-size:10.5px; }
+
+/* 4 · Oversized — dominant title, small secondary copy */
+.svc[data-cardstyle="4"] .card h3{ font-weight:800; letter-spacing:-.03em; line-height:.92; overflow-wrap:break-word; }
+.svc[data-cardstyle="4"] .card.wide h3{ font-size:clamp(28px,3.4vw,62px); }
+.svc[data-cardstyle="4"] .card.narrow h3{ font-size:clamp(23px,2.7vw,38px); line-height:1.0; }
+.svc[data-cardstyle="4"] .card p{ font-size:14.5px; color:var(--dim); line-height:1.7; max-width:42ch; margin-top:17px; margin-bottom:30px; }
+.svc[data-cardstyle="4"] .card .more{ text-transform:uppercase; letter-spacing:.16em; font-size:11px; }
+
+/* 5 · Lekki — refined light weight, airy */
+.svc[data-cardstyle="5"] .card h3{ font-weight:500; letter-spacing:-.01em; line-height:1.04; }
+.svc[data-cardstyle="5"] .card.wide h3{ font-size:clamp(26px,3vw,44px); }
+.svc[data-cardstyle="5"] .card.narrow h3{ font-size:clamp(21px,2.3vw,31px); }
+.svc[data-cardstyle="5"] .card p{ font-size:15px; color:var(--dim); line-height:1.7; margin-top:14px; }
+.svc[data-cardstyle="5"] .card .more{ letter-spacing:.04em; font-weight:600; font-size:13px; }
+
+/* ---- toggle control (removed — style locked to 04) ---- */
+
+/* ===== przełącznik „opakowania" kart ===== */
+.pack-switch{ display:flex; align-items:center; gap:13px; width:fit-content; margin:0 0 clamp(30px,4.5vh,48px);
+  padding:9px 11px 9px 17px; background:rgba(255,255,255,.025); border:1px solid var(--line); border-radius:100px; font-family:var(--body); }
+.pack-switch .meta{ display:flex; flex-direction:column; gap:3px; min-width:138px; }
+.pack-switch .lab{ font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--faint); font-weight:700; }
+.pack-switch .name{ font-family:var(--disp); font-weight:700; font-size:14px; color:#fff; line-height:1; }
+.pack-switch .name b{ color:var(--red); }
+.pack-switch .dots{ display:flex; gap:8px; padding:0 2px; }
+.pack-switch .dot{ width:9px; height:9px; border-radius:50%; border:1px solid var(--line); background:transparent; cursor:pointer; padding:0; transition:.2s ease; }
+.pack-switch .dot:hover{ border-color:var(--red); }
+.pack-switch .dot.on{ background:var(--red); border-color:var(--red); box-shadow:0 0 10px rgba(255,0,0,.6); }
+.pack-switch .arw{ width:33px; height:33px; border-radius:50%; border:1px solid var(--line); background:transparent; color:#fff; display:grid; place-items:center; cursor:pointer; transition:.2s ease; }
+.pack-switch .arw:hover{ border-color:var(--red); color:var(--red); background:rgba(255,0,0,.06); }
+.pack-switch .arw svg{ width:15px; height:15px; }
+
+/* ===== 5 propozycji „opakowania" karty usługi ===== */
+/* 1 · Obrys — każda usługa w lekko obrysowanym, oddychającym kontenerze */
+.svc[data-pack="1"] .card{ border:1px solid var(--line); border-radius:16px; padding:clamp(13px,1.3vw,18px);
+  background:rgba(255,255,255,.012); transition:border-color .35s ease, background .35s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
+.svc[data-pack="1"] .card:hover{ border-color:rgba(255,255,255,.26); background:rgba(255,255,255,.03); transform:translateY(-4px); }
+.svc[data-pack="1"] .card.narrow .cbody{ padding:18px 6px 4px; }
+.svc[data-pack="1"] .card.wide .cbody,.svc[data-pack="1"] .card.full .cbody{ padding:0 6px 0 4px; }
+
+/* 2 · Numerowane — wielki numer + linia działowa, styl edytorialny (bez pudełka) */
+.svc[data-pack="2"] .grid{ counter-reset:svc; }
+.svc[data-pack="2"] .card{ counter-increment:svc; border-top:1px solid var(--line); padding-top:clamp(20px,2.2vw,32px); }
+.svc[data-pack="2"] .card .cbody::before{ content:counter(svc,decimal-leading-zero); display:block; font-family:var(--disp);
+  font-weight:800; font-size:clamp(20px,1.9vw,28px); line-height:1; color:var(--red); margin-bottom:12px; letter-spacing:.02em; }
+
+/* 3 · Panel — wypełniony panel z czerwoną listwą u góry + unoszenie */
+.svc[data-pack="3"] .card{ position:relative; background:linear-gradient(180deg,#17151a,#0F0F0F); border:1px solid var(--line);
+  border-radius:16px; padding:clamp(14px,1.5vw,20px); overflow:hidden; transition:transform .4s cubic-bezier(.2,.7,.2,1), border-color .35s ease; }
+.svc[data-pack="3"] .card::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; z-index:2;
+  background:linear-gradient(90deg, transparent, var(--red) 50%, transparent); }
+.svc[data-pack="3"] .card::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:16px;
+  background:linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 86%, rgba(0,0,0,.5) 100%); }
+.svc[data-pack="3"] .card:hover{ transform:translateY(-5px); border-color:rgba(255,255,255,.24); }
+.svc[data-pack="3"] .card.narrow .cbody{ padding:16px 6px 2px; }
+.svc[data-pack="3"] .card.wide .cbody,.svc[data-pack="3"] .card.full .cbody{ padding:0 6px; }
+
+/* 4 · Okno — zdjęcie + wyraźny pasek-stopka z tłem pod opisem */
+.svc[data-pack="4"] .card{ background:#121013; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  transition:transform .4s cubic-bezier(.2,.7,.2,1), border-color .35s ease; }
+.svc[data-pack="4"] .card:hover{ transform:translateY(-4px); border-color:rgba(255,255,255,.26); }
+.svc[data-pack="4"] .card .cimg{ border-radius:0; }
+.svc[data-pack="4"] .card .cbody{ padding:clamp(16px,1.6vw,22px); background:rgba(0,0,0,.28); border-top:1px solid var(--line); }
+.svc[data-pack="4"] .card.wide,.svc[data-pack="4"] .card.full{ align-items:stretch; }
+.svc[data-pack="4"] .card.wide .cbody,.svc[data-pack="4"] .card.full .cbody{ display:flex; flex-direction:column; justify-content:center; }
+
+/* 5 · Pasek — czerwona pionowa listwa-akcent przy każdej karcie */
+.svc[data-pack="5"] .card{ position:relative; padding-left:clamp(18px,1.7vw,28px); }
+.svc[data-pack="5"] .card::before{ content:""; position:absolute; left:0; top:4px; bottom:4px; width:3px; border-radius:3px;
+  background:var(--red); box-shadow:0 0 14px rgba(255,0,0,.4); }
+@media (max-width:860px){
+  .svc[data-pack="5"] .card{ padding-left:clamp(16px,4vw,22px); }
+}
+
+@media (max-width:860px){
+  .grid{ grid-template-columns:1fr; }
+  .card.wide,.card.narrow,.card.full{ grid-column:1/-1; flex-direction:column; }
+  .card.wide,.card.full{ gap:0; align-items:stretch; }
+  .card.wide .cimg,.card.full .cimg{ width:100%; min-height:0; height:clamp(190px,44vw,250px); }
+  .card.wide .cbody,.card.full .cbody{ padding:22px 2px 0; }
+}

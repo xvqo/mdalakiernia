@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O nas — mdalakiernia</title>
+<link rel="stylesheet" href="usluga.css" />
+<link rel="stylesheet" href="footer.css" />
+<link rel="stylesheet" href="o-nas.css" />
+</head>
+<body data-style="2">
+<div class="bg-fx"></div>
+<div class="grain"></div>
+
+<header class="topbar solid">
+  <a class="logo" href="index.html" aria-label="mdalakiernia"><span class="m">MDA</span><span class="r">LAKIERNIA</span><span class="dotmark"></span></a>
+  <nav class="nav" id="nav"></nav>
+  <div class="actions">
+    <a class="phone" href="tel:+48798913095">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span class="meta"><span class="lbl">Zadzwoń</span><span class="num">+48 798 913 095</span></span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="uhero ab-hero" data-screen-label="O nas — hero">
+    <canvas class="hero-shader spray-fx" data-intensity="0.55" data-fade="1" data-variant="4"></canvas>
+    <div class="uhero-inner reveal">
+      <span class="u-kick">O firmie · Lakiernia proszkowa · Wohyń</span>
+      <h1 class="hl-h"><span class="l1">O</span><span class="l2">MDA<span class="dot">.</span></span></h1>
+      <p class="hl-state">Trwałe, równe powłoki i precyzyjne przygotowanie powierzchni. Bez nadętego języka — po prostu lakier, który trzyma się latami.</p>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="sec wrap" data-screen-label="O nas — historia">
+    <span class="sec-no" aria-hidden="true">01</span>
+    <div class="about-split reveal">
+      <div class="about-copy">
+        <span class="kick"><i></i>Kim jesteśmy</span>
+        <h2>O <em>MDA</em></h2>
+        <p class="lead">Powstaliśmy w 2023 roku z prostej obserwacji: o trwałości powłoki proszkowej nie decyduje kolor z katalogu, tylko to, co dzieje się przed malowaniem. Najwięcej usterek ma początek w pominiętym przygotowaniu powierzchni.</p>
+        <p class="body">W MDA robimy trzy rzeczy i robimy je porządnie: przygotowujemy powierzchnię, nakładamy powłokę proszkową i sprawdzamy każdy element przed wydaniem. Bez nadętego języka i obietnic bez pokrycia — po prostu równy, trwały lakier, który trzyma się latami.</p>
+      </div>
+      <div class="about-media">
+        <image-slot id="onas-story" shape="rounded" radius="12" placeholder="Zdjęcie warsztatu / detalu"></image-slot>
+        <span class="tagline">Wohyń · od 2023</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WARSZTAT — pełnoekranowe zdjęcie + reveal ============ -->
+  <section class="shop" data-screen-label="O nas — warsztat">
+    <div class="shop-stage">
+      <image-slot class="shop-photo" id="onas-warsztat" shape="rect" fit="cover" src="img/bg-metal.jpg" placeholder="Przeciągnij zdjęcie z warsztatu"></image-slot>
+      <div class="shop-veil" aria-hidden="true"></div>
+      <div class="shop-cap reveal">
+        <span class="kick"><i></i>Nasz warsztat</span>
+        <h2>Tu powstaje <em>każda powłoka</em></h2>
+        <p class="lead">Wohyń — kabina, piec i&nbsp;stanowisko obróbki pod jednym dachem. Każdy element przechodzi przez nasze ręce, od przygotowania po wypał.</p>
+      </div>
+      <span class="shop-scroll" aria-hidden="true">Przewiń</span>
+    </div>
+  </section>
+
+  <!-- ============ PROCES — pionowy scroll-lock (Deck), wynurza się spod zdjęcia ============ -->
+  <section class="proc proc-rise" data-screen-label="O nas — proces">
+    <div class="proc-inner">
+      <aside class="proc-cap reveal">
+        <span class="kick"><i></i>Jak pracujemy</span>
+        <h2>Od surowego elementu do <em>trwałej powłoki</em></h2>
+        <p class="lead">Pięć etapów, których nie skracamy. Każdy element przechodzi tę samą drogę — od przygotowania po kontrolę przed wydaniem.</p>
+      </aside>
+      <div class="proc-track-sec" id="procPin" style="height:560vh">
+        <div class="proc-stage">
+          <div class="deck">
+            <article class="dcard">
+              <span class="d-no" aria-hidden="true">01</span>
+              <div class="d-text">
+                <h3>Przygotowanie i&nbsp;demontaż</h3>
+                <p>Ocena elementu, demontaż zbędnych części i&nbsp;odtłuszczenie powierzchni. Zanim cokolwiek pomalujemy, element musi być idealnie czysty.</p>
+              </div>
+            </article>
+            <article class="dcard">
+              <span class="d-no" aria-hidden="true">02</span>
+              <div class="d-text">
+                <h3>Obróbka strumieniowo-ścierna</h3>
+                <p>Piaskowanie usuwa rdzę, starą powłokę i&nbsp;zanieczyszczenia. Zostaje czysty, jednolity profil — najlepsza baza pod proszek.</p>
+              </div>
+            </article>
+            <article class="dcard">
+              <span class="d-no" aria-hidden="true">03</span>
+              <div class="d-text">
+                <h3>Aplikacja proszku</h3>
+                <p>Równomierny natrysk elektrostatyczny w&nbsp;wybranym kolorze RAL i&nbsp;wykończeniu — połysk, mat lub struktura. Pełne pokrycie każdego załomu.</p>
+              </div>
+            </article>
+            <article class="dcard">
+              <span class="d-no" aria-hidden="true">04</span>
+              <div class="d-text">
+                <h3>Wypał w&nbsp;piecu</h3>
+                <p>Polimeryzacja w&nbsp;wysokiej temperaturze. To ten etap topi proszek w&nbsp;gładką, twardą i&nbsp;odporną powłokę, która trzyma się latami.</p>
+              </div>
+            </article>
+            <article class="dcard">
+              <span class="d-no" aria-hidden="true">05</span>
+              <div class="d-text">
+                <h3>Kontrola i&nbsp;wydanie</h3>
+                <p>Sprawdzamy grubość, przyczepność i&nbsp;wygląd powłoki. Element wraca do Ciebie dopiero, gdy jest dokładnie tak, jak ma być.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WARTOŚCI ============ -->
+  <section class="sec wrap" data-screen-label="O nas — wartości">
+    <span class="sec-no" aria-hidden="true">02</span>
+    <div class="sec-head reveal">
+      <span class="kick"><i></i>Dlaczego my</span>
+      <h2>Cztery rzeczy, na których <em>nie idziemy na skróty</em></h2>
+      <p class="lead">Powłoka jest tak dobra, jak przygotowanie pod nią. Dlatego każdy etap traktujemy jak część wyniku końcowego, nie jak formalność.</p>
+    </div>
+    <div class="vgrid">
+      <article class="vcard reveal">
+        <span class="vn">01</span>
+        <span class="vrule"></span>
+        <h3>Trwałość powłoki</h3>
+        <p>Powłoka proszkowa odporna na UV, korozję i ścieranie. Robimy ją tak, żeby trzymała się latami, a nie do pierwszej zimy.</p>
+      </article>
+      <article class="vcard reveal" style="animation-delay:60ms">
+        <span class="vn">02</span>
+        <span class="vrule"></span>
+        <h3>Przygotowanie to podstawa</h3>
+        <p>Piaskowanie, odtłuszczanie i przygotowanie chemiczne powierzchni. To tu rozstrzyga się, czy lakier przylgnie i utrzyma się na lata.</p>
+      </article>
+      <article class="vcard reveal" style="animation-delay:120ms">
+        <span class="vn">03</span>
+        <span class="vrule"></span>
+        <h3>Kontrola każdej powłoki</h3>
+        <p>Grubość, przyczepność i wygląd sprawdzamy przed wydaniem elementu. Nic nie wychodzi z lakierni, dopóki nie jest jak należy.</p>
+      </article>
+      <article class="vcard reveal" style="animation-delay:180ms">
+        <span class="vn">04</span>
+        <span class="vrule"></span>
+        <h3>Lokalna, rodzinna firma</h3>
+        <p>Jesteśmy z Wohynia. Bezpośredni kontakt, krótkie terminy i odpowiedzialność za to, co wychodzi spod naszej ręki.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="wrap">
+    <div class="sc-contact reveal">
+      <canvas class="cc-shader spray-fx" data-intensity="0.6" data-speed="1.4"></canvas>
+      <span class="cc-k"><b></b>Porozmawiajmy o Twoim elemencie</span>
+      <h3 class="cc-h">Przywieź element — <em>oddamy go równo polakierowany</em></h3>
+      <p class="cc-sub">Felgi, zaciski, konstrukcje, elementy maszyn. Wyceniamy szybko i mówimy wprost, co da się zrobić.</p>
+      <div class="cc-actions">
+        <a class="cc-btn" href="kontakt.html">Zapytaj o wycenę <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="cc-meta">
+        <a class="cc-card" href="tel:+48798913095"><span class="ccm-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Damian</span><span class="ccm-v">+48 798 913 095</span></a>
+        <a class="cc-card" href="tel:+48503545740"><span class="ccm-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Kamil</span><span class="ccm-v">+48 503 545 740</span></a>
+        <a class="cc-card" href="mailto:mdalakiernia@gmail.com"><span class="ccm-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> E-mail</span><span class="ccm-v">mdalakiernia@gmail.com</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="image-slot.js"></script>
+<script src="shader-bg.js"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="o-nas-app.js"></script>
+<script src="mobile-nav.js"></script>
+</body>
+</html>

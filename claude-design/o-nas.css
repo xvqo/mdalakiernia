@@ -1,0 +1,226 @@
+/* o-nas.css — mdalakiernia · podstrona "O nas"
+   Buduje na usluga.css (.sec, .wrap, .sec-head, .kick, .split, .flist, .steps, .sc-contact).
+   Toggle = 5 stylów typograficznych (jak data-cardstyle w sekcji usług na home). */
+
+/* Wejście: stan widoczny jest bazowy — animujemy tylko przesunięcie (bez opacity),
+   żeby treść była widoczna nawet gdy oś czasu animacji jest wstrzymana (PDF/podgląd). */
+@keyframes revealIn{ from{ transform:translateY(22px); } to{ transform:none; } }
+
+/* ---- hero ---- */
+.uhero.ab-hero{ min-height:96vh; min-height:96dvh; }
+.ab-hero .hl-h .l2{ display:inline-flex; align-items:baseline; }
+.ab-hero .hl-h .l2 .dot{ color:var(--red); text-shadow:0 0 32px rgba(255,0,0,.42); }
+
+/* ---- rytm sekcji: wielki numerał-cień w tle + warstwowanie treści ---- */
+.sec{ position:relative; }
+.sec-no{ position:absolute; top:clamp(28px,5vh,64px); right:var(--gutter); z-index:0; pointer-events:none; user-select:none;
+  font-family:var(--disp); font-weight:800; font-size:clamp(120px,18vw,300px); line-height:.8; letter-spacing:-.04em;
+  color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.05); }
+.sec-head, .about-split, .vgrid, .cgrid, .cert-note{ position:relative; z-index:1; }
+
+/* ---- STORY (split: tekst | zdjęcie) ---- */
+.about-split{ display:grid; grid-template-columns:1.12fr .88fr; gap:clamp(40px,5vw,88px); align-items:center; }
+.about-copy h2{ font-family:var(--disp); font-weight:800; font-size:clamp(38px,5.6vw,82px); line-height:.95;
+  letter-spacing:.012em; margin-top:18px; }
+.about-copy h2 em{ font-style:normal; color:var(--red); text-shadow:0 0 30px rgba(255,0,0,.3); }
+.about-copy .lead{ margin-top:24px; font-size:16.5px; line-height:1.66; color:#e9e6e3; max-width:54ch; text-wrap:pretty; }
+.about-copy p.body{ margin-top:16px; font-size:15.5px; line-height:1.74; color:var(--dim); max-width:54ch; text-wrap:pretty; }
+.about-media{ position:relative; }
+.about-media image-slot{ width:100%; aspect-ratio:4/5; min-height:360px; border:1px solid var(--line); border-radius:14px; }
+.about-media .tagline{ position:absolute; left:18px; bottom:18px; z-index:3; font-family:var(--disp); font-weight:700;
+  font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:#fff; padding:9px 14px; border-radius:3px;
+  background:rgba(15,15,15,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border:1px solid var(--line); }
+
+/* ---- WARTOŚCI (czysty układ — bez kart, hairline + numer) ---- */
+.vgrid{ display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(48px,6vw,100px); }
+.vcard{ position:relative; display:flex; flex-direction:column; padding:clamp(30px,3.4vh,46px) 0; border-top:1px solid var(--line); }
+.vn{ font-family:var(--disp); font-weight:800; font-size:clamp(20px,1.7vw,26px); line-height:1; letter-spacing:-.01em; color:var(--red); }
+.vrule{ display:none; width:34px; height:2px; background:var(--red); margin:16px 0 0; box-shadow:0 0 12px rgba(255,0,0,.5); }
+.vcard h3{ margin-top:16px; font-family:var(--disp); font-weight:700; font-size:clamp(21px,2vw,28px); letter-spacing:-.015em; line-height:1.04; }
+.vcard p{ margin-top:12px; font-size:15px; line-height:1.65; color:var(--dim); max-width:46ch; text-wrap:pretty; }
+
+/* ---- SPRZĘT — przypięty poziomy scroll (wow) ---- */
+.sec-pin{ position:relative; --panels:5; height:calc(var(--panels) * 100vh); }
+.pin-stage{ position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden; display:flex; flex-direction:column;
+  background:linear-gradient(180deg,#0F0F0F 0%, #0F0F0F 60%); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.pin-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px;
+  padding-top:clamp(88px,13vh,132px); padding-bottom:clamp(14px,2.2vh,26px); }
+.pin-head .sec-head{ margin:0; max-width:none; }
+.pin-counter{ display:flex; align-items:baseline; gap:3px; font-family:var(--disp); font-weight:800;
+  font-size:clamp(26px,3.4vw,52px); line-height:1; letter-spacing:-.02em; white-space:nowrap; }
+.pin-counter .cur{ color:#fff; } .pin-counter .sep{ color:var(--faint); margin:0 3px; } .pin-counter .tot{ color:var(--faint); }
+.pin-track{ flex:1; display:flex; will-change:transform; min-height:0; }
+.pin-panel{ position:relative; flex:0 0 100vw; height:100%; display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(36px,5vw,90px); align-items:center; padding:0 var(--gutter) clamp(70px,10vh,120px); }
+.pin-panel .pp-no{ position:absolute; right:var(--gutter); top:clamp(-10px,1vh,16px); z-index:0; pointer-events:none; user-select:none;
+  font-family:var(--disp); font-weight:800; font-size:clamp(170px,28vw,440px); line-height:.8; letter-spacing:-.05em;
+  color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.055); }
+.pp-text{ position:relative; z-index:1; }
+.pp-tag{ display:inline-flex; align-items:center; gap:11px; font-family:var(--body); font-weight:700; font-size:12px;
+  letter-spacing:.26em; text-transform:uppercase; color:var(--red); margin-bottom:18px; }
+.pp-tag::before{ content:""; width:26px; height:2px; background:var(--red); border-radius:2px; box-shadow:0 0 10px rgba(255,0,0,.6); }
+.pp-text h3{ font-family:var(--disp); font-weight:800; font-size:clamp(34px,4.6vw,68px); line-height:.98; letter-spacing:.012em; color:#fff; }
+.pp-text p{ margin-top:22px; font-size:clamp(15px,1.3vw,18px); line-height:1.6; color:var(--dim); max-width:46ch; text-wrap:pretty; }
+.pp-media{ position:relative; z-index:1; }
+.pp-media image-slot{ width:100%; aspect-ratio:4/3; max-height:62vh; border:1px solid var(--line); border-radius:16px; }
+.pin-progress{ position:absolute; left:var(--gutter); right:var(--gutter); bottom:clamp(26px,5vh,46px); height:2px; background:var(--line); }
+.pin-progress i{ display:block; height:100%; width:calc(100% * var(--pp,0)); background:var(--red); box-shadow:0 0 12px rgba(255,0,0,.6);
+  transition:width .08s linear; }
+
+/* ---- CERTYFIKATY (czysty układ — bez kart, hairline + ikona) ---- */
+.cgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:0 clamp(40px,4vw,72px); }
+.ccard{ position:relative; display:flex; flex-direction:column; gap:16px; padding:clamp(30px,3.4vh,46px) 0; border-top:1px solid var(--line); }
+.ccard .cic{ width:auto; height:auto; display:block; border:0; background:none; color:var(--red); }
+.ccard .cic svg{ width:30px; height:30px; }
+.ccard h3{ font-family:var(--disp); font-weight:700; font-size:clamp(19px,1.7vw,23px); letter-spacing:-.01em; }
+.ccard p{ font-size:14.5px; line-height:1.62; color:var(--dim); text-wrap:pretty; }
+.ccard .crule{ display:none; width:34px; height:2px; background:var(--red); box-shadow:0 0 12px rgba(255,0,0,.5); }
+.cert-note{ margin-top:28px; padding-top:24px; border-top:1px solid var(--line); font-size:13.5px; line-height:1.6; color:var(--faint); max-width:66ch; }
+
+/* ---- CREDO (elegancki cytat założycieli) ---- */
+.credo{ position:relative; z-index:1; max-width:1000px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.credo .kick{ margin-bottom:clamp(26px,4vh,42px); }
+.credo-q{ position:relative; font-family:var(--disp); font-weight:700; font-size:clamp(27px,3.6vw,52px); line-height:1.14; letter-spacing:.012em; color:#fff; text-wrap:balance; }
+.credo-q em{ font-style:normal; color:var(--red); text-shadow:0 0 30px rgba(255,0,0,.28); }
+.credo-by{ margin-top:clamp(28px,4vh,42px); display:flex; flex-direction:column; gap:7px; }
+.credo-by .cb-name{ font-family:var(--disp); font-weight:700; font-size:18px; letter-spacing:.01em; color:#fff; }
+.credo-by .cb-role{ font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--faint); }
+
+/* ---- responsywność ---- */
+@media (max-width:860px){
+  .about-split{ grid-template-columns:1fr; }
+  .about-media{ order:-1; }
+  .about-media image-slot{ aspect-ratio:16/9; min-height:0; }
+  .vgrid{ grid-template-columns:1fr; }
+  .cgrid{ grid-template-columns:1fr; }
+  /* przypięty scroll → pionowy stos na mobile */
+  .sec-pin{ height:auto; }
+  .pin-stage{ position:static; height:auto; overflow:visible; }
+  .pin-head{ flex-direction:column; align-items:flex-start; gap:14px; padding-bottom:clamp(20px,4vh,32px); }
+  .pin-track{ flex-direction:column; transform:none !important; }
+  .pin-panel{ flex:0 0 auto; width:100%; height:auto; grid-template-columns:1fr; gap:24px; padding:clamp(44px,7vh,64px) var(--gutter); border-top:1px solid var(--line); }
+  .pin-panel:first-child{ border-top:0; }
+  .pin-panel .pp-media image-slot{ aspect-ratio:16/9; max-height:none; }
+  .pin-panel .pp-no{ position:static; font-size:clamp(110px,34vw,180px); margin-bottom:-12px; }
+  .pin-progress{ display:none; }
+}
+
+/* ====================================================================
+   5 STYLÓW TYPOGRAFICZNYCH (toggle) — spójne z systemem kart na home
+   data-style na <body>. Zmienia tylko typografię kart, nie układ.
+   ==================================================================== */
+
+/* 1 · Wersaliki — wersaliki, rozstrzelone, ciężkie */
+body[data-style="1"] .vcard h3, body[data-style="1"] .ccard h3{ text-transform:uppercase; font-weight:800; letter-spacing:.012em; line-height:1.06; }
+body[data-style="1"] .vcard:hover h3{ letter-spacing:.04em; }
+body[data-style="1"] .vcard p, body[data-style="1"] .ccard p{ line-height:1.62; letter-spacing:.01em; }
+
+/* 2 · Kontrast — duży, mocny tytuł kontra drobny, rozstrzelony opis */
+body[data-style="2"] .vcard h3, body[data-style="2"] .ccard h3{ font-weight:800; letter-spacing:-.022em; line-height:.96; font-size:clamp(24px,2.5vw,36px); }
+body[data-style="2"] .vcard p, body[data-style="2"] .ccard p{ text-transform:uppercase; letter-spacing:.14em; font-size:11.5px; line-height:1.85; color:var(--faint); font-weight:600; max-width:36ch; }
+
+/* 3 · Rozstrzelone — premium, lekka grubość + czerwona linia */
+body[data-style="3"] .vcard .vrule, body[data-style="3"] .ccard .crule{ display:block; }
+body[data-style="3"] .vcard h3, body[data-style="3"] .ccard h3{ font-weight:600; letter-spacing:.035em; line-height:1.1; }
+body[data-style="3"] .vcard p, body[data-style="3"] .ccard p{ letter-spacing:.02em; line-height:1.66; }
+
+/* 4 · Oversized — dominujący tytuł, drobniejszy opis */
+body[data-style="4"] .vcard h3, body[data-style="4"] .ccard h3{ font-weight:800; letter-spacing:-.03em; line-height:.94; font-size:clamp(26px,2.9vw,42px); }
+body[data-style="4"] .vcard p, body[data-style="4"] .ccard p{ font-size:14.5px; line-height:1.7; margin-top:16px; }
+
+/* 5 · Lekki — wyrafinowany, lekki, przewiewny */
+body[data-style="5"] .vcard h3, body[data-style="5"] .ccard h3{ font-weight:500; letter-spacing:-.005em; line-height:1.08; }
+body[data-style="5"] .vcard p, body[data-style="5"] .ccard p{ font-size:15px; line-height:1.72; }
+
+/* ============================================================
+   PRZEŁĄCZNIK STYLÓW (pływający)
+   ============================================================ */
+.var-switch{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:50;
+  display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:999px;
+  background:rgba(13,13,14,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line); box-shadow:0 20px 50px -20px rgba(0,0,0,.8); }
+.vs-label{ font-size:10.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--faint); padding-left:6px; }
+.vs-btns{ display:flex; align-items:center; gap:6px; }
+.vs-btns button{ width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent;
+  color:var(--dim); font-family:var(--disp); font-weight:700; font-size:14px; cursor:pointer; transition:.22s; display:grid; place-items:center; }
+.vs-btns button:hover{ color:#fff; border-color:rgba(255,255,255,.32); }
+.vs-btns button.on{ color:#fff; background:var(--red); border-color:var(--red); box-shadow:0 0 0 4px rgba(255,0,0,.14); }
+.vs-name{ min-width:108px; font-family:var(--disp); font-weight:700; font-size:13px; letter-spacing:.02em; color:#fff; }
+@media (max-width:560px){
+  .var-switch{ gap:8px; padding:9px 10px; bottom:16px; }
+  .vs-label,.vs-name{ display:none; }
+  .vs-btns button{ width:38px; height:38px; }
+}
+
+/* ====================================================================
+   WARSZTAT — pełnoekranowe zdjęcie, parallax/zoom + reveal spod którego
+   wynurza się sekcja "Proces"
+   ==================================================================== */
+.shop{ position:relative; z-index:1; height:172vh; }
+.shop-stage{ position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden; background:var(--ink); }
+.shop-photo{ position:absolute; inset:0; width:100%; height:100%; display:block; border:0; border-radius:0;
+  transform:scale(1.08); transform-origin:50% 44%; will-change:transform; }
+.shop-veil{ position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.5; will-change:opacity;
+  background:
+    radial-gradient(130% 100% at 50% 34%, rgba(15,15,15,0) 0%, rgba(15,15,15,.34) 60%, rgba(15,15,15,.8) 100%),
+    linear-gradient(0deg, var(--ink) 0%, rgba(15,15,15,0) 34%),
+    linear-gradient(180deg, rgba(15,15,15,.62) 0%, rgba(15,15,15,0) 26%); }
+.shop-cap{ position:absolute; left:var(--gutter); right:var(--gutter); top:40%; transform:translateY(-50%);
+  z-index:2; max-width:780px; will-change:transform,opacity; }
+.shop-cap h2{ font-family:var(--disp); font-weight:800; font-size:clamp(40px,7.4vw,108px); line-height:.93;
+  letter-spacing:-.005em; margin-top:18px; color:#fff; text-wrap:balance; }
+.shop-cap h2 em{ font-style:normal; color:var(--red); text-shadow:0 0 38px rgba(255,0,0,.42); }
+.shop-cap .lead{ margin-top:22px; font-size:clamp(15px,1.4vw,18.5px); line-height:1.62; color:#e7e4e2; max-width:50ch; text-wrap:pretty; }
+.shop-scroll{ position:absolute; left:50%; bottom:clamp(24px,5vh,46px); transform:translateX(-50%); z-index:2;
+  font-family:var(--body); font-weight:700; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--faint);
+  line-height:1.5; padding-left:.28em; }
+.shop-scroll::after{ content:""; display:block; width:1px; height:36px; margin:13px auto 0;
+  background:linear-gradient(var(--red), transparent); }
+
+/* ====================================================================
+   PROCES — pionowy scroll-lock (Deck): opis po lewej (sticky) + karty po prawej
+   ==================================================================== */
+.proc{ position:relative; padding-top:clamp(40px,6vh,80px); padding-bottom:clamp(56px,9vh,120px); }
+/* wynurza się spod zdjęcia warsztatu — delikatne, czytelne przejście */
+.proc.proc-rise{ z-index:2; margin-top:clamp(-120px,-10vh,-72px); background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.10);
+  border-top-left-radius:clamp(22px,3vw,40px); border-top-right-radius:clamp(22px,3vw,40px);
+  box-shadow:0 -26px 60px -24px rgba(0,0,0,.85); padding-top:clamp(50px,7vh,92px); }
+.proc.proc-rise::before{ content:""; position:absolute; top:clamp(16px,2.2vh,24px); left:50%; transform:translateX(-50%);
+  width:60px; height:3px; border-radius:3px; background:var(--red); box-shadow:0 0 16px rgba(255,0,0,.6); }
+.proc-inner{ display:grid; grid-template-columns:clamp(240px,24vw,360px) minmax(0,1fr); gap:clamp(28px,4vw,64px);
+  align-items:start; padding:0 var(--gutter); }
+.proc-cap{ position:sticky; top:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; justify-content:center; }
+.proc-cap h2{ font-family:var(--disp); font-weight:800; font-size:clamp(30px,3.4vw,52px); line-height:.98; letter-spacing:.012em; margin-top:18px; }
+.proc-cap h2 em{ font-style:normal; color:var(--red); text-shadow:0 0 30px rgba(255,0,0,.3); }
+.proc-cap .lead{ margin-top:18px; font-size:15px; line-height:1.62; color:var(--dim); max-width:34ch; text-wrap:pretty; }
+
+.proc-track-sec{ position:relative; }
+.proc-stage{ position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden; background:none; }
+
+.proc .deck{ position:absolute; inset:0; }
+.proc .dcard{ position:absolute; top:50%; left:50%; width:min(680px,92%); height:clamp(220px,32vh,310px);
+  display:grid; grid-template-columns:auto 1fr; gap:clamp(26px,3.2vw,50px); align-items:center;
+  padding:clamp(30px,3.4vw,50px) clamp(34px,4vw,56px); border:1px solid var(--line); border-radius:18px;
+  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  box-shadow:0 40px 90px -50px rgba(0,0,0,.9); overflow:hidden; will-change:transform,opacity; transform:translate(-50%,-50%); }
+.proc .d-no{ font-family:var(--disp); font-weight:800; font-size:clamp(62px,7.4vw,116px); line-height:.8; letter-spacing:-.04em;
+  color:transparent; -webkit-text-stroke:1.5px var(--red); }
+.proc .d-text{ position:relative; padding-left:clamp(26px,3vw,46px); border-left:1px solid var(--line); }
+.proc .d-text h3{ font-family:var(--disp); font-weight:800; font-size:clamp(26px,2.9vw,44px); line-height:1.02; letter-spacing:.012em; color:#fff; }
+.proc .d-text p{ margin-top:16px; font-size:15px; line-height:1.62; color:var(--dim); max-width:40ch; text-wrap:pretty; }
+
+@media (max-width:860px){
+  .shop{ height:auto; }
+  .shop-stage{ position:static; height:74vh; }
+  .proc.proc-rise{ margin-top:0; border-radius:0; box-shadow:none; padding-top:clamp(44px,7vh,64px); }
+  .proc.proc-rise::before{ display:none; }
+  .proc-inner{ grid-template-columns:1fr; gap:22px; }
+  .proc-cap{ position:static; min-height:0; display:block; }
+  .proc-cap .lead{ max-width:60ch; }
+  .proc-track-sec{ height:auto !important; }
+  .proc-stage{ position:static; height:auto; overflow:visible; }
+  .proc .deck{ position:static; display:flex; flex-direction:column; gap:16px; }
+  .proc .dcard{ position:static; transform:none !important; opacity:1 !important; width:100%; height:auto; }
+  .proc-bar{ display:none; }
+}

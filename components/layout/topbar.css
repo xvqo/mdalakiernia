@@ -1,0 +1,91 @@
+/* Topbar dla podstron (statyczny, solidny). Hero ma własny animowany w hero.css. */
+.subbar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center;
+  justify-content: space-between; padding: 18px var(--gutter);
+  background: transparent; border-bottom: 1px solid transparent;
+  transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease,
+    -webkit-backdrop-filter .3s ease, padding .3s ease; }
+/* po zjechaniu: zblurowane, półprzezroczyste tło + hairline, lekka kondensacja */
+.subbar.is-scrolled { padding: 13px var(--gutter);
+  background: rgba(15,15,15,.62); backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); }
+@media (prefers-reduced-motion: reduce) { .subbar { transition: none; } }
+.subbar .logo { display: inline-flex; align-items: baseline; font-family: var(--disp); font-weight: 800;
+  font-size: 21px; letter-spacing: .02em; line-height: 1; text-decoration: none; }
+.subbar .logo .m { color: var(--red); }
+.subbar .logo .r { color: #fff; }
+.subbar .logo .dotmark { width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-left: 7px;
+  align-self: center; box-shadow: 0 0 12px var(--red); }
+.subbar .nav { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 40px); }
+.subbar .nav a { position: relative; color: var(--dim); text-decoration: none; font-size: 14.5px; font-weight: 600;
+  letter-spacing: .01em; padding-bottom: 8px; transition: color .25s ease; }
+.subbar .nav a:hover, .subbar .nav a[aria-current="page"] { color: #fff; }
+.subbar .nav a .ln { position: absolute; left: 50%; bottom: 1px; width: 56%; height: 1px; background: var(--red);
+  transform: translateX(-50%) scaleX(0); transform-origin: center; opacity: .75;
+  transition: transform .42s cubic-bezier(.76,0,.18,1); }
+.subbar .nav a:hover .ln, .subbar .nav a[aria-current="page"] .ln { transform: translateX(-50%) scaleX(1); }
+.subbar .phone { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.subbar .phone .ico { width: 33px; height: 33px; border-radius: 50%; border: 1px solid var(--line);
+  display: grid; place-items: center; color: var(--red); transition: .25s; }
+.subbar .phone:hover .ico { border-color: var(--red); box-shadow: 0 0 0 4px rgba(255,0,0,.1); }
+.subbar .phone .lbl { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+.subbar .phone .num { font-family: var(--disp); font-weight: 700; font-size: 15px; color: #fff; }
+.subbar .actions { display: inline-flex; align-items: center; gap: 14px; }
+
+/* ---------- Hamburger (tylko mobile) ---------- */
+.subbar .nav-toggle { display: none; }
+.subbar .bars { position: relative; width: 22px; height: 14px; }
+.subbar .bars i { position: absolute; left: 0; width: 100%; height: 2px; background: #fff; border-radius: 2px;
+  transition: transform .3s var(--ease), opacity .2s ease; }
+.subbar .bars i:nth-child(1) { top: 0; }
+.subbar .bars i:nth-child(2) { top: 6px; }
+.subbar .bars i:nth-child(3) { top: 12px; }
+.subbar.menu-open .bars i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.subbar.menu-open .bars i:nth-child(2) { opacity: 0; }
+.subbar.menu-open .bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- Panel mobilny (pełnoekranowe menu, wyśrodkowane) ---------- */
+/* gdy menu otwarte: pasek bez własnego tła/bluru/kreski — jedno pełne tło panelu */
+.subbar.menu-open { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; }
+
+.mobile-nav { position: fixed; inset: 0; z-index: 19; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; gap: clamp(30px, 6vh, 52px); overflow-y: auto;
+  padding: clamp(96px, 16vh, 132px) var(--gutter) clamp(36px, 6vh, 56px); background: #0b0b0c;
+  /* wsuwa się z lewej krawędzi (drawer), nie z góry */
+  transform: translateX(-100%); visibility: hidden; pointer-events: none;
+  transition: transform .4s var(--ease), visibility .4s linear; }
+.mobile-nav.is-open { transform: translateX(0); visibility: visible; pointer-events: auto; }
+.mobile-nav-list { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 400px; }
+.mobile-nav-list a { width: 100%; text-align: center; font-family: var(--disp); font-weight: 700;
+  font-size: clamp(30px, 9vw, 44px); letter-spacing: -.01em; color: #fff; text-decoration: none;
+  padding: 15px 0; border-bottom: 1px solid var(--line); }
+.mobile-nav-list a:last-child { border-bottom: 0; }
+.mobile-nav-list a[aria-current="page"] { color: var(--red); }
+.mobile-nav-foot { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: 400px; }
+.mn-cta { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--red); color: #fff;
+  font-family: var(--disp); font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .04em;
+  padding: 17px 22px; border-radius: 2px; text-decoration: none; box-shadow: 0 10px 30px -12px rgba(255, 0, 0, .6); }
+.mn-cta:hover { background: var(--red-hover); }
+.mn-phone { display: inline-flex; align-items: center; gap: 10px; color: var(--dim); text-decoration: none; font-weight: 600; font-size: 15px; }
+.mn-phone svg { color: var(--red); }
+
+/* wejście linków (stagger) — wyłączone przy reduced-motion */
+.mobile-nav.is-open .mobile-nav-list a { animation: mnIn .5s var(--ease) both; animation-delay: calc(var(--i) * .05s + .04s); }
+@keyframes mnIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 721px) {
+  .mobile-nav { display: none !important; }
+}
+@media (max-width: 720px) {
+  .subbar { padding: 14px 22px; }
+  .subbar.is-scrolled { padding: 12px 22px; }
+  /* na telefonie zostaje tylko logo + hamburger (bez nav i bez telefonu) */
+  .subbar .nav, .subbar .phone { display: none; }
+  .subbar .logo, .subbar .actions { position: relative; z-index: 2; }
+  .subbar .nav-toggle { display: inline-grid; place-items: center; width: 42px; height: 42px;
+    background: transparent; border: 0; border-radius: 0; color: #fff; cursor: pointer; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav { transition: visibility .01s linear; }
+  .mobile-nav.is-open .mobile-nav-list a { animation: none; }
+  .subbar .bars i { transition: none; }
+}

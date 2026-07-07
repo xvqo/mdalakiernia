@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* Fonty (Clash Display + Satoshi) ładowane przez <link> w app/layout.tsx */
+
+/* ------------------------------------------------------------------ *
+ * MDA Lakiernia — system wizualny (dark "industrial-premium")
+ * Czarna scena, biała typografia, czerwony żar jako akcent.
+ * Źródło: claude-design/premium.css. Pełny opis: DESIGN.md
+ * ------------------------------------------------------------------ */
+
+:root {
+  --red: #ff0000;
+  --red-hover: #e00b0b;
+  --ink: #0f0f0f;     /* tło sceny */
+  --txt: #ffffff;     /* nagłówki / kluczowy tekst */
+  --dim: #b0b0b0;     /* tekst body, podpisy (kontrast ~8:1) */
+  --faint: #707070;   /* TYLKO dekoracje / aria-hidden */
+  --line: #2a2a2a;    /* obramowania, separatory */
+  --disp: 'Clash Display', system-ui, sans-serif;
+  --body: 'Satoshi', system-ui, sans-serif;
+  --gutter: clamp(28px, 6vw, 96px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Tailwind v4 — tokeny dostępne jako utility (bg-ink, text-dim, text-red, ...) */
+@theme {
+  --color-ink: #0f0f0f;
+  --color-txt: #ffffff;
+  --color-dim: #b0b0b0;
+  --color-faint: #707070;
+  --color-line: #2a2a2a;
+  --color-red: #ff0000;
+  --color-red-hover: #e00b0b;
+
+  --font-disp: 'Clash Display', system-ui, sans-serif;
+  --font-body: 'Satoshi', system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    height: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    background: var(--ink);
+    color: var(--txt);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--red);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Reveal-on-scroll — domyślnie WIDOCZNE (patrz lib/useScrollReveal.ts)
+ * ------------------------------------------------------------------ */
+[data-reveal="pending"] { opacity: 0; transform: translateY(28px); transition: none; }
+[data-reveal="in"] { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Czerwony pasek przewijania (cała strona) — pod markę
+ * ------------------------------------------------------------------ */
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) var(--ink);
+}
+/* WebKit / Chromium / Edge */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border-radius: 100px;
+  border: 3px solid var(--ink); /* odstęp = węższy, „pigułkowy" thumb */
+}
+::-webkit-scrollbar-thumb:hover { background: var(--red-hover); }
+::-webkit-scrollbar-corner { background: var(--ink); }
+
+/* ------------------------------------------------------------------ *
+ * Mobile (≤720px): teksty sekcji / hero / nagłówki wyśrodkowane.
+ * Formularz kontaktu, karty i listy zostają wyrównane jak w desktopie.
+ * ------------------------------------------------------------------ */
+@media (max-width: 720px) {
+  .svc-head, .sc-head, .faq-head, .opin-head,
+  .o-about-copy, .o-sec-head, .o-proc-cap,
+  .usl-hero-inner, .usl-sec-head {
+    text-align: center;
+    align-items: center;
+  }
+  /* opisy / leady wyśrodkowane w kolumnie (mają własne max-width) */
+  .svc-head .lead, .sc-head .lead, .faq-lead, .opin-lead,
+  .o-about-copy .o-lead, .o-about-copy .o-body,
+  .o-sec-head .o-lead, .o-proc-cap .o-lead, .usl-intro {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .faq-cta { margin-left: auto; margin-right: auto; }
+  /* kontakt: środkujemy tylko nagłówek, formularz zostaje do lewej */
+  .kt-kicker { display: flex; justify-content: center; }
+  .kt-title { text-align: center; }
+  /* nic nie wystaje poza ekran: długie słowa się łamią */
+  h1, h2, h3 { overflow-wrap: break-word; }
+}

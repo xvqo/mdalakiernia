@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Realizacje — mdalakiernia</title>
+<link rel="stylesheet" href="usluga.css" />
+<link rel="stylesheet" href="footer.css" />
+<link rel="stylesheet" href="realizacje.css" />
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="grain"></div>
+
+<header class="topbar solid">
+  <a class="logo" href="index.html" aria-label="mdalakiernia"><span class="m">MDA</span><span class="r">LAKIERNIA</span><span class="dotmark"></span></a>
+  <nav class="nav" id="nav"></nav>
+  <div class="actions">
+    <a class="phone" href="tel:+48798913095">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span class="meta"><span class="lbl">Zadzwoń</span><span class="num">+48 798 913 095</span></span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="uhero">
+    <canvas class="hero-shader spray-fx" data-intensity="0.95" data-fade="1"></canvas>
+    <div class="uhero-inner">
+      <div class="hl-meta">
+        <span class="idx">Galeria</span>
+        <span class="rule"></span>
+        <span class="loc">Lakiernia proszkowa · Wohyń</span>
+      </div>
+      <h1 class="hl-h">
+        <span class="l1">Nasze</span>
+        <span class="l2">realizacje<span class="dot">.</span></span>
+      </h1>
+      <p class="hl-state">Felgi, zaciski, elementy po piaskowaniu i konstrukcje stalowe — zobacz efekty naszego lakierowania proszkowego. Filtruj po kategorii i powiększ dowolne zdjęcie.</p>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="galeria">
+    <div class="rz-filters reveal" id="filters">
+      <button class="on" data-cat="all" type="button">Wszystkie</button>
+      <button data-cat="felgi" type="button">Regeneracja felg</button>
+      <button data-cat="zaciski" type="button">Zaciski</button>
+      <button data-cat="malowanie" type="button">Malowanie proszkowe</button>
+      <button data-cat="piaskowanie" type="button">Piaskowanie</button>
+      <button data-cat="klasyki" type="button">Ratujemy klasyki</button>
+      <button data-cat="meble" type="button">Meble loftowe</button>
+      <button data-cat="konstrukcje" type="button">Konstrukcje</button>
+    </div>
+
+    <div class="rz-grid reveal" id="grid"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sc-contact reveal">
+      <canvas class="cc-shader"></canvas>
+      <span class="cc-k"><b></b>Kontakt</span>
+      <h3 class="cc-h">Chcesz taki <em>efekt</em> u siebie?</h3>
+      <p class="cc-sub">Opowiedz nam o swoim projekcie — przejdź do kontaktu, a odpowiemy z wyceną i terminem.</p>
+      <div class="cc-actions">
+        <a class="cc-btn" href="kontakt.html">Przejdź do kontaktu <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="rz-lb" id="lightbox" aria-hidden="true">
+  <button class="rz-x" id="lbClose" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="rz-count" id="lbCount"></div>
+  <button class="rz-nav rz-prev" id="lbPrev" aria-label="Poprzednie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="rz-stage"><img class="rz-lbimg" alt="Realizacja" /><img class="rz-lbimg" alt="Realizacja" /></div>
+  <button class="rz-nav rz-next" id="lbNext" aria-label="Następne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div class="rz-cap-lb" id="lbCap"></div>
+</div>
+
+<footer id="site-footer"></footer>
+
+<script src="image-slot.js"></script>
+<script src="shader-bg.js"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="realizacje-app.js"></script>
+<script src="mobile-nav.js"></script>
+</body>
+</html>

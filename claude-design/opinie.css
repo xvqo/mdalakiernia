@@ -1,0 +1,50 @@
+/* opinie.css — mdalakiernia · sekcja opinii (taśma) + 5 układów tekstu na karcie */
+
+.opin{ margin-top:clamp(72px,12vh,140px); }
+
+/* nagłówek + przełącznik układu */
+.opin-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:28px; flex-wrap:wrap;
+  margin-bottom:clamp(30px,4.5vh,52px); }
+.opin-head .sc-kick{ margin-bottom:18px; }
+.opin-h{ font-family:var(--disp); font-weight:800; font-size:clamp(28px,3.6vw,48px); line-height:.98;
+  letter-spacing:.012em; color:var(--txt); }
+.opin-h em{ font-style:normal; color:var(--red); }
+.opin-lead{ margin-top:16px; max-width:430px; font-size:14.5px; line-height:1.6; color:var(--dim); }
+
+/* ---------- taśma ---------- */
+.op-marq{ position:relative; overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); }
+.op-marq-track{ display:flex; align-items:stretch; gap:22px; width:max-content; padding:6px 0;
+  animation:opmarq var(--dur,56s) linear infinite; }
+.op-marq:hover .op-marq-track{ animation-play-state:paused; }
+@keyframes opmarq{ to{ transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce){ .op-marq-track{ animation:none; } }
+
+/* ---------- karta (równa wysokość, czytelna) ---------- */
+.op-card{ flex:none; width:clamp(304px,27vw,392px); height:clamp(312px,33vh,352px); box-sizing:border-box;
+  display:flex; flex-direction:column; gap:16px; white-space:normal; overflow:hidden;
+  padding:30px 30px 26px; border:1px solid var(--line); border-radius:16px;
+  background:linear-gradient(180deg,#171517,#0F0F0F); }
+.op-stars{ display:flex; gap:3px; color:var(--red); flex:none; }
+.op-stars svg{ width:15px; height:15px; }
+.op-mark{ display:none; font-family:var(--disp); font-weight:800; color:var(--red); }
+.op-quote{ margin:0; font-family:var(--body); font-weight:400; font-size:15.5px; line-height:1.72; color:#DCDCDC;
+  text-wrap:pretty; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6; overflow:hidden; }
+.op-meta{ display:flex; align-items:center; gap:13px; margin-top:auto; padding-top:4px; flex:none; }
+.op-av{ flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+  font-family:var(--disp); font-weight:700; font-size:14px; letter-spacing:.02em; color:#fff;
+  background:radial-gradient(120% 120% at 30% 20%, #2a1d1e, #181617); border:1px solid var(--line); }
+.op-who{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+.op-who b{ font-family:var(--disp); font-weight:700; font-size:14.5px; color:#fff; line-height:1; }
+.op-who span{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); line-height:1; }
+
+/* układ: autor u góry (styl recenzji), cytat pod spodem */
+.opin-stage .op-meta{ order:-1; margin-top:0; margin-bottom:2px;
+  padding-bottom:16px; border-bottom:1px solid var(--line); }
+.opin-stage .op-stars{ margin-top:2px; }
+.opin-stage .op-quote{ -webkit-line-clamp:5; }
+
+@media (max-width:760px){
+  .opin-head{ align-items:flex-start; }
+}

@@ -1,0 +1,77 @@
+/* ===== Sekcja Usługi — wierna oryginałowi (Claude Design):
+   grid kart, styl Oversized + Panel (ciemny panel, górna czerwona listwa).
+   Port z claude-design/uslugi.css + uslugi.js. ===== */
+
+.svc { position: relative; background: var(--ink); color: var(--txt);
+  padding: clamp(64px, 11vh, 140px) var(--gutter) clamp(72px, 10vh, 128px); }
+
+/* nagłówek sekcji */
+.svc-head { max-width: 760px; margin-bottom: clamp(40px, 6vh, 68px); }
+.svc-kick { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 700;
+  letter-spacing: .28em; text-transform: uppercase; color: var(--dim); margin-bottom: 20px; }
+.svc-kick i { width: 30px; height: 2px; background: var(--red); border-radius: 2px; box-shadow: 0 0 12px rgba(255,0,0,.55); }
+.svc-head h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(38px, 5.6vw, 82px);
+  line-height: .95; letter-spacing: -.012em; }
+.svc-head h2 em { font-style: normal; color: var(--red); }
+.svc-head .lead { max-width: 560px; margin-top: 22px; font-size: 15.5px; line-height: 1.65; color: var(--dim); }
+
+/* grid 12-kolumnowy, asymetryczny */
+.svc-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(28px, 3vw, 48px) clamp(20px, 2.4vw, 36px); }
+
+.card { position: relative; text-decoration: none; color: inherit; display: flex;
+  background: linear-gradient(180deg, #17151a, #0F0F0F); border: 1px solid var(--line);
+  border-radius: 16px; padding: clamp(14px, 1.5vw, 20px); overflow: hidden;
+  transition: transform .4s var(--ease), border-color .35s ease; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2;
+  background: linear-gradient(90deg, transparent, var(--red) 50%, transparent); }
+.card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,.24); }
+
+.card.wide { grid-column: span 7; flex-direction: row; align-items: center; gap: clamp(28px, 3vw, 52px); }
+.card.narrow { grid-column: span 5; flex-direction: column; }
+.card.full { grid-column: span 12; flex-direction: row; align-items: center; gap: clamp(28px, 3vw, 56px); }
+
+.cimg { position: relative; border-radius: 13px; overflow: hidden; background: #1A1A1A; }
+.cimg img { object-fit: cover; filter: brightness(.82); transition: transform .55s var(--ease), filter .4s ease; }
+.card:hover .cimg img { transform: scale(1.045); filter: brightness(1.02); }
+.cimg::after { content: ""; position: absolute; inset: 0; border-radius: 13px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .35s ease; }
+.card:hover .cimg::after { box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); }
+.card.wide .cimg { width: 48%; flex: none; min-height: 316px; align-self: stretch; }
+.card.narrow .cimg { width: 100%; height: clamp(200px, 20vw, 260px); }
+.card.full .cimg { width: 52%; flex: none; min-height: clamp(300px, 30vw, 400px); align-self: stretch; }
+
+.cbody { display: flex; flex-direction: column; min-width: 0; z-index: 2; }
+.card.wide .cbody, .card.full .cbody { flex: 1; justify-content: center; padding: 0 6px; }
+.card.narrow .cbody { flex: 1; padding: 16px 6px 2px; }
+
+/* typografia — Oversized */
+.card h3 { font-family: var(--disp); font-weight: 800; letter-spacing: -.03em; line-height: .92;
+  overflow-wrap: break-word; transition: letter-spacing .4s var(--ease); }
+.card.wide h3 { font-size: clamp(28px, 3.4vw, 62px); }
+.card.full h3 { font-size: clamp(30px, 3.6vw, 60px); }
+.card.narrow h3 { font-size: clamp(23px, 2.7vw, 38px); line-height: 1.0; }
+.card p { font-size: 14.5px; color: var(--dim); line-height: 1.7; max-width: 42ch; margin: 17px 0 30px; }
+.card .more { display: inline-flex; align-items: center; gap: 9px; margin-top: auto; width: fit-content;
+  font-family: var(--disp); font-weight: 700; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.card .more .ar { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.28); color: var(--red); flex: none;
+  transition: border-color .3s ease, background .3s ease, transform .3s ease, box-shadow .3s ease; }
+.card .more .ar svg { width: 14px; height: 14px; }
+.card:hover .more .ar { border-color: var(--red); background: rgba(255,0,0,.12); transform: translateX(4px); box-shadow: 0 0 0 4px rgba(255,0,0,.07); }
+
+/* reveal: kaskadowe wejście kart (keyframe + delay, by nie zatruwać hover-tranzycji).
+   Transform tylko podczas wejścia — po animacji wraca do bazy, więc hover-lift działa. */
+.card[data-reveal="pending"] { opacity: 0; }
+/* transition: własna (hover), NIE globalna .8s — inaczej reveal + transition biją się
+   i karta „skacze dwa razy" (m.in. przy nawigacji SPA). Reveal robi tylko keyframe. */
+.card[data-reveal="in"] { transition: transform .4s var(--ease), border-color .35s ease;
+  animation: svcCardIn .66s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes svcCardIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card[data-reveal="in"] { animation: none; } }
+
+@media (max-width: 860px) {
+  .svc-grid { grid-template-columns: 1fr; }
+  .card.wide, .card.narrow, .card.full { grid-column: 1 / -1; flex-direction: column; gap: 0; align-items: stretch; }
+  .card.wide .cimg, .card.full .cimg { width: 100%; min-height: 0; height: clamp(190px, 44vw, 250px); }
+  .card.wide .cbody, .card.full .cbody { padding: 22px 6px 0; }
+}
